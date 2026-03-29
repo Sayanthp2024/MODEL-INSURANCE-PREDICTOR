@@ -1,0 +1,25 @@
+--- Best Case (Lowest Claim) ---
+index: 0
+PatientID: 1
+age: 39.0
+gender: male
+bmi: 23.2
+bloodpressure: 91
+diabetic: Yes
+children: 0
+smoker: No
+region: southeast
+claim: 1121.87
+
+--- Worst Case (Highest Claim) ---
+index: 1339
+PatientID: 1340
+age: 30.0
+gender: female
+bmi: 47.4
+bloodpressure: 101
+diabetic: No
+children: 0
+smoker: Yes
+region: southeast
+claim: 63770.43

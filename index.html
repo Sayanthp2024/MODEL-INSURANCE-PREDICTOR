@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insurance Claim Predictor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="card glassmorphism">
+            <header>
+                <div class="header-top" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                    <h1 style="margin-bottom: 0;">Claim Predictor</h1>
+                    <button id="theme-toggle" class="icon-btn no-print" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; transition: transform 0.2s;">☀️</button>
+                </div>
+                <p>Advanced ML model for your insurance estimates</p>
+            </header>
+            
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" required min="18" max="100" placeholder="e.g. 35">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bmi">BMI</label>
+                        <input type="number" step="0.1" id="bmi" name="bmi" required placeholder="e.g. 25.5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bloodpressure">Blood Pressure</label>
+                        <input type="number" id="bloodpressure" name="bloodpressure" required placeholder="e.g. 90">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="diabetic">Diabetic</label>
+                        <select id="diabetic" name="diabetic" required>
+                            <option value="">Select Status</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="children">Children</label>
+                        <input type="number" id="children" name="children" required min="0" max="10" placeholder="e.g. 2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="smoker">Smoker</label>
+                        <select id="smoker" name="smoker" required>
+                            <option value="">Select Status</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="region">Region</label>
+                        <select id="region" name="region" required>
+                            <option value="">Select Region</option>
+                            <option value="southeast">Southeast</option>
+                            <option value="southwest">Southwest</option>
+                            <option value="northeast">Northeast</option>
+                            <option value="northwest">Northwest</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="primary-btn">
+                    <span>Predict Claim</span>
+                    <div class="loader" id="btn-loader" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div id="result-container" class="result-container hidden">
+                <h3>Predicted Claim Amount</h3>
+                <div class="amount-wrapper">
+                    <span class="currency">$</span>
+                    <span id="predicted-amount">0.00</span>
+                </div>
+                
+                <div id="insights-section" style="margin-top: 1.5rem; text-align: left; font-size: 0.95rem; border-top: 1px solid var(--input-border); padding-top: 1.5rem; display: none;">
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Insights</h4>
+                    <ul id="insights-list" style="color: var(--text-secondary); margin-bottom: 1rem; padding-left: 1.5rem;"></ul>
+                    
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">Recommendations</h4>
+                    <ul id="recommendations-list" style="color: #34d399; padding-left: 1.5rem;"></ul>
+                </div>
+
+                <button type="button" id="download-btn" class="secondary-btn no-print" style="margin-top: 1.5rem; width: 100%; padding: 1rem; border-radius: 12px; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--accent-primary); color: var(--text-primary); cursor: pointer; font-weight: 600; transition: all 0.3s;">Download Report</button>
+            </div>
+            
+            <div id="error-container" class="error-container hidden">
+                <p id="error-message"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
